@@ -293,3 +293,113 @@ details[open] .plus::after{transform:translateY(-50%) rotate(0)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
   .scanline{display:none}
 }
+
+/* ==========================================================================
+   MOVIMENTO · efeitos com propósito (desligados com "reduzir movimento")
+   ========================================================================== */
+
+/* rede de pontos no hero: lembra os pontos de referência de um focinho */
+.net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+
+/* título entra palavra por palavra */
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block;transform:translateY(115%);animation:wordup .85s var(--ease) calc(var(--i) * .07s + .1s) forwards}
+@keyframes wordup{to{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-lead{animation:rise .8s var(--ease) .85s backwards}
+.hero .actions{animation:rise .8s var(--ease) 1s backwards}
+.hero-meta{animation:rise .8s var(--ease) 1.15s backwards}
+
+/* figura do hero: entrada, inclinação com o ponteiro e parallax na rolagem */
+.hero-grid{perspective:1200px}
+.hero-figure{animation:figin 1.1s var(--ease) .25s backwards;transform:translate3d(0,var(--ty,0px),0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out;will-change:transform}
+@keyframes figin{from{opacity:0;transform:translateY(36px) scale(.95)}to{opacity:1;transform:none}}
+
+/* brilho que passa pelo botão principal */
+.btn-shine{position:relative;overflow:hidden}
+.btn-shine::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);animation:shine 5s ease-in-out 2.5s infinite}
+@keyframes shine{0%,70%{left:-70%}100%{left:140%}}
+
+/* faixas em movimento */
+.marquee,.band{overflow:hidden;border-block:1px solid var(--border)}
+.marquee{padding:18px 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marq 42s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track ul{display:flex;flex:none}
+.marquee li{display:flex;align-items:center;white-space:nowrap;font:600 1.02rem/1 var(--f-display);color:var(--text-2);letter-spacing:-.01em}
+.marquee li::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--dourado);margin:0 28px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+.band{padding:clamp(26px,5vw,46px) 0;border-color:var(--border)}
+.band .marquee-track{animation-duration:55s;animation-direction:reverse}
+.band li{font:800 clamp(2.4rem,8vw,5rem)/1 var(--f-display);letter-spacing:-.025em;white-space:nowrap;padding-right:.55em;color:transparent;-webkit-text-stroke:1.5px var(--accent-text)}
+.band li:nth-child(even){color:var(--dourado);-webkit-text-stroke:0}
+
+/* revelações em cascata ao rolar */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* linhas que se desenham */
+.gaps li{border-top:0;position:relative}
+.gaps li::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--border-2);transform-origin:left}
+.js .gaps li::before{transform:scaleX(0);transition:transform 1.1s var(--ease) var(--d,0s)}
+.js .gaps li.in::before{transform:none}
+.pull{border-left:0;padding-left:23px;position:relative}
+.pull::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--dourado);transform-origin:top}
+.js .pull::before{transform:scaleY(0);transition:transform 1s var(--ease) .3s}
+.js .pull.in::before{transform:none}
+.benefits h3{border-bottom:0;background:linear-gradient(var(--dourado),var(--dourado)) left bottom/100% 3px no-repeat;transition:background-size 1s var(--ease) .25s}
+.js .benefits article:not(.in) h3{background-size:0 3px}
+
+/* fluxo do campo: a luz percorre as etapas */
+.flow li{animation:flowlit 7.2s ease-in-out infinite;animation-play-state:paused}
+.flow.in li{animation-play-state:running}
+.flow li:nth-child(2){animation-delay:1.2s}.flow li:nth-child(3){animation-delay:2.4s}.flow li:nth-child(4){animation-delay:3.6s}
+.flow li:nth-child(5){animation-delay:4.8s}.flow li:nth-child(6){animation-delay:6s}
+@keyframes flowlit{
+  0%,2%{background:transparent;border-color:var(--border-2)}
+  5%,15%{background:rgba(213,168,90,.2);border-color:var(--dourado)}
+  19%,100%{background:transparent;border-color:var(--border-2)}
+}
+.field-figure img{transform:scale(1.14) translate3d(0,var(--py,0px),0);will-change:transform}
+
+/* brilho que segue o dedo ou o mouse */
+.spot{position:relative;overflow:hidden}
+.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(213,168,90,.14),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.spot.lit::before{opacity:1}
+.spot>*{position:relative}
+
+/* abas: o conteúdo entra em sequência */
+.panel:not([hidden])>*{animation:panelin .55s var(--ease) backwards}
+.panel:not([hidden])>*:nth-child(2){animation-delay:.07s}
+.panel:not([hidden])>*:nth-child(3){animation-delay:.14s}
+.panel:not([hidden])>*:nth-child(4){animation-delay:.21s}
+.panel:not([hidden]) .chips li{animation:pop .45s var(--ease) backwards}
+.panel:not([hidden]) .chips li:nth-child(2){animation-delay:.3s}.panel:not([hidden]) .chips li:nth-child(3){animation-delay:.36s}
+.panel:not([hidden]) .chips li:nth-child(4){animation-delay:.42s}.panel:not([hidden]) .chips li:nth-child(5){animation-delay:.48s}
+.panel:not([hidden]) .chips li:nth-child(1){animation-delay:.24s}
+@keyframes pop{from{opacity:0;transform:scale(.8) translateY(6px)}to{opacity:1;transform:none}}
+
+/* chamada final: luz que se move e números que surgem */
+.cta{position:relative;overflow:hidden}
+.cta::before,.cta::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.cta::before{width:70vmax;height:70vmax;left:-25vmax;top:-40vmax;background:radial-gradient(closest-side,rgba(255,255,255,.32),transparent);animation:drift 16s ease-in-out infinite alternate}
+.cta::after{width:60vmax;height:60vmax;right:-22vmax;bottom:-38vmax;background:radial-gradient(closest-side,rgba(184,92,58,.32),transparent);animation:drift 20s ease-in-out infinite alternate-reverse}
+.cta .container{position:relative;z-index:1}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(8vmax,5vmax,0)}}
+.js .steps li::before{transform:scale(0);transition:transform .6s var(--ease) calc(var(--d,0s) + .3s)}
+.js .steps li.in::before{transform:none}
+.cta .btn-dark{animation:ring 2.6s ease-out 3s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(23,22,19,.45)}70%,100%{box-shadow:0 0 0 18px rgba(23,22,19,0)}}
+
+/* contador do hero */
+.tag b{font-weight:500;color:var(--dourado)}
+
+/* movimento reduzido: tudo parado e visível */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-iteration-count:1!important}
+  .marquee-track{animation:none!important}
+  .net,.btn-shine::after,.cta::before,.cta::after{display:none}
+  .js .reveal,.js .steps li::before,.js .gaps li::before,.js .pull::before{opacity:1;transform:none}
+  .field-figure img{transform:none}
+}

@@ -9,6 +9,7 @@
     try {
       var saved = localStorage.getItem('bichometria-theme');
       var light = saved === 'light';
+      document.documentElement.classList.add('js');
       document.documentElement.dataset.theme = light ? 'light' : 'dark';
     } catch (e) {}
   })();
@@ -84,6 +85,7 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="inicio">
+  <canvas class="net" id="net" aria-hidden="true"></canvas>
   <div class="container hero-grid">
     <div class="hero-copy">
       <h1>Todo focinho é único. Venha construir a tecnologia que sabe ler isso.</h1>
@@ -108,11 +110,16 @@
       </svg></div>
       <figcaption class="hero-tags" aria-live="off">
         <span class="tag tag-roi">ROI: focinho localizado</span>
-        <span class="tag tag-emb">Embedding de 2.048 dimensões</span>
+        <span class="tag tag-emb">Embedding de <b id="emb">2.048</b> dimensões</span>
       </figcaption>
     </figure>
   </div>
 </section>
+
+<!-- ============ FAIXA DE TECNOLOGIAS ============ -->
+<div class="marquee" role="group" aria-label="Tecnologias usadas no projeto">
+  <div class="marquee-track"><ul><li>Python</li><li>TensorFlow</li><li>FastAPI</li><li>PostgreSQL</li><li>pgvector</li><li>Docker</li><li>OpenAPI</li><li>Google Cloud Vision</li><li>Leaflet</li><li>Telegram Bot API</li><li>Firebase Auth</li><li>LGPD</li></ul><ul aria-hidden="true"><li>Python</li><li>TensorFlow</li><li>FastAPI</li><li>PostgreSQL</li><li>pgvector</li><li>Docker</li><li>OpenAPI</li><li>Google Cloud Vision</li><li>Leaflet</li><li>Telegram Bot API</li><li>Firebase Auth</li><li>LGPD</li></ul></div>
+</div>
 
 <!-- ============ PROBLEMA ============ -->
 <section class="section" id="problema">
@@ -350,6 +357,11 @@
     </div>
   </div>
 </section>
+
+<!-- ============ FAIXA ============ -->
+<div class="band" aria-hidden="true">
+  <div class="marquee-track"><ul><li>Currículo</li><li>Pesquisa</li><li>Impacto</li><li>Comunidade</li><li>Tecnologia</li><li>Propósito</li></ul><ul><li>Currículo</li><li>Pesquisa</li><li>Impacto</li><li>Comunidade</li><li>Tecnologia</li><li>Propósito</li></ul></div>
+</div>
 
 <!-- ============ CTA FINAL ============ -->
 <section class="cta" id="participar">
